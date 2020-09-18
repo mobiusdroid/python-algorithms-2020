@@ -50,19 +50,31 @@ class TestQuartile(unittest.TestCase):
     test2 = quartile([3, 7, 8, 5, 12, 14, 21, 15, 18, 14])
     test3 = quartile([4, 17, 7, 14, 18, 12, 3, 16, 10, 4, 4, 12])
 
-    def test1_quartile(self):
+    def test1a_quartile(self):
         self.assertEqual(self.test1[0], 6.0)
+
+    def test1b_quartile(self):
         self.assertEqual(self.test1[1], 12)
+
+    def test1c_quartile(self):
         self.assertEqual(self.test1[2], 16.0)
 
-    def test2_quartile(self):
+    def test2a_quartile(self):
         self.assertEqual(self.test2[0], 7)
+
+    def test2b_quartile(self):
         self.assertEqual(self.test2[1], 13.0)
+
+    def test2c_quartile(self):
         self.assertEqual(self.test2[2], 15)
 
-    def test3_quartile(self):
+    def test3a_quartile(self):
         self.assertEqual(self.test3[0], 4.0)
+
+    def test3b_quartile(self):
         self.assertEqual(self.test3[1], 11.0)
+
+    def test3c_quartile(self):
         self.assertEqual(self.test3[2], 15.0)
 
 if __name__ == '__main__':
