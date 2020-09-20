@@ -48,8 +48,6 @@ def find_possible_patterns(text, k):
     for k, v in pattern_counts.items():
         if v == max_count:
             freq_patterns.append(k)
-    # debug stuff
-    #return ' '.join(sorted(freq_patterns)), collections.OrderedDict(sorted(pattern_counts.items()))
     return sorted(freq_patterns)
 
 def find_reverse_complement(text):
@@ -95,10 +93,10 @@ def PatternToNumber(Pattern):
 
 
 #print(number_to_pattern(5437, 8))
-#print(find_possible_patterns('ACGCGGCTCTGAAA', 2))
+print(find_possible_patterns('ACGCGGCTCTGAAA', 2))
 #print(pattern_count('GATATATGCATATACTT', 'ATAT'))
-pattern_count_data = pattern_count('GATATATGCATATACTT', 'ATAT')
-print(' '.join([str(i) for i in pattern_count_data[1]]))
+#pattern_count_data = pattern_count('GATATATGCATATACTT', 'ATAT')
+#print(' '.join([str(i) for i in pattern_count_data[1]]))
 #print(find_possible_patterns('CGCCTAAATAGCCTCGCGGAGCCTTATGTCATACTCGTCCT', 3))
 #print(find_reverse_complement('AAAACCCGGT'))
 # print(find_complement('AGCT'))
