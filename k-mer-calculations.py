@@ -24,7 +24,13 @@ def pattern_count(text, pattern):
 
 def find_possible_patterns(text, k):
     """
-    Find the most frequently occuring patterns of length k in text
+    Find the most frequently occuring patterns of length k in text. Return the
+    pattern(s) as a list. Patterns are considered "most frequently occuring" if
+    they occur the same number of times and the number of occurances is greater
+    than other patterns.
+    :param text: the text to search
+    :param k: length of patterns to search for in text
+    :return: a list of most frequently occuring patterns
     """
     text_len = len(text)
     pattern_counts = {}
@@ -42,7 +48,9 @@ def find_possible_patterns(text, k):
     for k, v in pattern_counts.items():
         if v == max_count:
             freq_patterns.append(k)
-    return ' '.join(sorted(freq_patterns)), collections.OrderedDict(sorted(pattern_counts.items()))
+    # debug stuff
+    #return ' '.join(sorted(freq_patterns)), collections.OrderedDict(sorted(pattern_counts.items()))
+    return sorted(freq_patterns)
 
 def find_reverse_complement(text):
     """
@@ -88,7 +96,9 @@ def PatternToNumber(Pattern):
 
 #print(number_to_pattern(5437, 8))
 #print(find_possible_patterns('ACGCGGCTCTGAAA', 2))
-#print(pattern_count('GACCATCAAAACTGATAAACTACTTAAAAATCAGT', 'AAA'))
+#print(pattern_count('GATATATGCATATACTT', 'ATAT'))
+pattern_count_data = pattern_count('GATATATGCATATACTT', 'ATAT')
+print(' '.join([str(i) for i in pattern_count_data[1]]))
 #print(find_possible_patterns('CGCCTAAATAGCCTCGCGGAGCCTTATGTCATACTCGTCCT', 3))
 #print(find_reverse_complement('AAAACCCGGT'))
 # print(find_complement('AGCT'))
