@@ -202,16 +202,13 @@ def PatternToNumber(Pattern):
 
 begin_time = datetime.datetime.now()
 
-with open('E_coli.txt', 'r') as file:
-    data = file.readlines()
-
-data = data[0].strip()
-# correct answer is 1904
-print(len(find_clumps_efficient(data, 9, 500, 3)))
-
-# data = 'jfhsdfjksdhjkfskhuwheifueuiwvbwuieagefguykgawkefyguyawgfuygewygfuyegfygauwgefygwfgygwaefgagwefggfgaewf'
-# print(data)
+########## begin test the find_clumps_efficient on the E coli genome text
+# with open('E_coli.txt', 'r') as file:
+#     data = file.readlines()
 #
-# find_clumps_efficient(data, 9, 20, 1)
+# data = data[0].strip()
+# # correct answer is 1904
+# print(len(find_clumps_efficient(data, 9, 500, 3)))
+########## end test the find_clumps_efficient on the E coli genome text
 
 print(datetime.datetime.now() - begin_time)
