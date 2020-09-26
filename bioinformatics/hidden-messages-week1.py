@@ -24,12 +24,9 @@ def pattern_count(text, pattern):
     count = 0
     indexes = []
     for i in range(text_len):
-        try:
-            if text[i:i+pattern_len] == pattern:
-                count += 1
-                indexes.append(i)
-        except IndexError:
-            pass
+        if text[i:i+pattern_len] == pattern:
+            count += 1
+            indexes.append(i)
     return count, indexes
 
 def frequent_words_problem(text, k):
@@ -45,14 +42,12 @@ def frequent_words_problem(text, k):
     text_len = len(text)
     pattern_counts = {}
     for i in range(text_len):
-        try:
-            pattern = text[i:i+k]
-            if pattern in pattern_counts:
-                pattern_counts[pattern] += 1
-            else:
+        pattern = text[i:i+k]
+        if pattern in pattern_counts:
+            pattern_counts[pattern] += 1
+        else:
+            if len(pattern) == k:
                 pattern_counts[pattern] = 1
-        except IndexError:
-            pass
     freq_patterns = {}
     try:
         max_count = max(pattern_counts.values())
@@ -212,16 +207,6 @@ def computing_frequencies(text, k):
 # clumps_str = ' '.join(clumps.keys())
 # print(clumps_str)
 
-########## begin test the find_clumps_efficient on the E coli genome text
-# with open('E_coli.txt', 'r') as file:
-#     data = file.readlines()
-#
-# data = data[0].strip()
-# # correct answer is 1904
-# print(len(find_clumps_efficient(data, 9, 500, 3)))
-########## end test the find_clumps_efficient on the E coli genome text
-
-
 class TestFrequentWordsProblem(unittest.TestCase):
     fwp_test1 = frequent_words_problem('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4)
     fwp_test1 = ' '.join(sorted(fwp_test1.keys()))
@@ -238,6 +223,19 @@ class TestFrequentWordsProblem(unittest.TestCase):
     fwp_test3 = frequent_words_problem(test3_text, 4)
     fwp_test3 = ' '.join(sorted(fwp_test3.keys()))
 
+    test4_text = ('ATACAATTACAGTCTGGAACCGGATGAACTGGCCGCAGGTTAACAACAGAGTTGCCAGGC'
+                  'ACTGCCGCTGACCAGCAACAACAACAATGACTTTGACGCGAAGGGGATGGCATGAGCGAA'
+                  'CTGATCGTCAGCCGTCAGCAACGAGTATTGTTGCTGACCCTTAACAATCCCGCCGCACGT'
+                  'AATGCGCTAACTAATGCCCTGCTG')
+    fwp_test4 = frequent_words_problem(test4_text, 5)
+    fwp_test4 = ' '.join(sorted(fwp_test4.keys()))
+
+    test5_text = ('CCAGCGGGGGTTGATGCTCTGGGGGTCACAAGATTGCATTTTTATGGGGTTGCAAAAATG'
+                  'TTTTTTACGGCAGATTCATTTAAAATGCCCACTGGCTGGAGACATAGCCCGGATGCGCGT'
+                  'CTTTTACAACGTATTGCGGGGTAAAATCGTAGATGTTTTAAAATAGGCGTAAC')
+    fwp_test5 = frequent_words_problem(test5_text, 5)
+    fwp_test5 = ' '.join(sorted(fwp_test5.keys()))
+
     def test1_frequent_words_problem(self):
         self.assertEqual(self.fwp_test1, 'CATG GCAT')
 
@@ -246,6 +244,12 @@ class TestFrequentWordsProblem(unittest.TestCase):
 
     def test3_frequent_words_problem(self):
         self.assertEqual(self.fwp_test3, 'TTTT')
+
+    def test4_frequent_words_problem(self):
+        self.assertEqual(self.fwp_test4, 'AACAA')
+
+    def test5_frequent_words_problem(self):
+        self.assertEqual(self.fwp_test5, 'AAAAT GGGGT TTTTA')
 
 
 if __name__ == '__main__':
@@ -258,5 +262,13 @@ if __name__ == '__main__':
     #              'GAGCACTATCGTGGTACAAATAATGCTGCCA')
     # print(frequent_words_problem(test2_text, 3))
     #
+    ########## begin test the find_clumps_efficient on the E coli genome text
+    # with open('E_coli.txt', 'r') as file:
+    #     data = file.readlines()
+    #
+    # data = data[0].strip()
+    # # correct answer is 1904
+    # print(len(find_clumps_efficient(data, 9, 500, 3)))
+    ########## end test the find_clumps_efficient on the E coli genome text
     # print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
