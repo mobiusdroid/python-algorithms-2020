@@ -8,7 +8,6 @@ week #1 of the Bioinformatics specialization
 
 import unittest
 import datetime
-from collections import OrderedDict
 
 def pattern_count(text, pattern):
     """
@@ -60,7 +59,7 @@ def find_clumps(text, k, L, t):
     """
     Search text in sections of length L and search for clumps of size k, return
     dict of patterns if their frequency is t
-    :param text: the test to search
+    :param text: the text to search
     :param k: length of the k-mer patterns to find
     :param L: subsection length of text to search at a single time for clumps
     :param t: number of times the pattern must appear in L
@@ -86,6 +85,11 @@ def find_clumps_efficient(text, k, L, t):
     This function was used to solve the following problem:
     Rules: How many different 9-mers form (500,3)-clumps in the E. coli genome?
     (In other words, do not count a 9-mer more than once.)
+    :param text: the text to search
+    :param k: length of the k-mer patterns to find
+    :param L: subsection length of text to search at a single time for clumps
+    :param t: number of times the pattern must appear in L
+    :return: a list of all the unique patterns in text according to the above rules
     """
     length = len(text)
 
@@ -140,24 +144,26 @@ def find_clumps_efficient(text, k, L, t):
                 del all_kmers_copy[key]
     return all_kmers_copy.keys()
 
-def find_reverse_complement(text):
+def find_reverse_complement(pattern):
     """
-    Find the reverse complement of text
+    Find and return the reverse complement of pattern
+    :param pattern: k-mer pattern
+    :return: the reverse complement of pattern
     """
     complements = {'A': 'T', 'G': 'C', 'T': 'A', 'C': 'G'}
-    text_reversed = text[::-1]
+    text_reversed = pattern[::-1]
     reverse_complement = ''
     for i in text_reversed:
         reverse_complement += complements[i]
     return reverse_complement
 
-def find_complement(text):
+def find_complement(pattern):
     """
-    Find the direct complement of text
+    Find the direct complement of pattern
     """
     complements = {'A': 'T', 'G': 'C', 'T': 'A', 'C': 'G'}
     complement = ''
-    for i in text:
+    for i in pattern:
         complement += complements[i]
     return complement
 
@@ -178,6 +184,7 @@ def number_to_pattern(num, k):
     return pattern
 
 def pattern_to_number(Pattern):
+    # not finished
     pattern_key = {'A': 0, 'C': 1, 'G': 2, 'T': 3}
     pass
 
@@ -188,20 +195,63 @@ def computing_frequencies(text, k):
     :param k: length of the k-mer to search for
     :return: a list of k-mer frequencies in text
     """
+    # not finished
     freqs = [i for i in range(4**k)]
     return freqs
 
 
 #print(number_to_pattern(5437, 8))
-#print(pattern_count('GATATATGCATATACTT', 'ATAT'))
-#pattern_count_data = pattern_count('GATATATGCATATACTT', 'ATAT')
-#print(' '.join([str(i) for i in pattern_count_data[1]]))
-#print(find_reverse_complement('AAAACCCGGT'))
 # print(find_complement('AGCT'))
 # clumps = find_clumps('TTCCTTTTGG', 8, 29, 3)
 # print(clumps)
 # clumps_str = ' '.join(clumps.keys())
 # print(clumps_str)
+
+class TestFindReverseComplement(unittest.TestCase):
+
+    def test1_find_reverse_complement(self):
+        self.assertEqual(find_reverse_complement('AAAACCCGGT'), 'ACCGGGTTTT')
+
+    def test2_find_reverse_complement(self):
+        self.assertEqual(find_reverse_complement('ACACAC'), 'GTGTGT')
+
+class TestPatternCount(unittest.TestCase):
+    pc_test1 = pattern_count('GCGCG', 'GCG')
+
+    pc_test2 = pattern_count('ACGTACGTACGT', 'CG')
+
+    test3_text = ('AAAGAGTGTCTGATAGCAGCTTCTGAACTGGTTACCTGCCGTGAGTAAATTAAATTTTAT'
+                  'TGACTTAGGTCACTAAATACTTTAACCAATATAGGCATAGCGCACAGACAGATAATAATT'
+                  'ACAGAGTACACAACATCCAT')
+    pc_test3 = pattern_count(test3_text, 'AAA')
+
+    test4_text = ('AGCGTGCCGAAATATGCCGCCAGACCTGCTGCGGTGGCCTCGCCGACTTCACGGATGCCA'
+                  'AGTGCATAGAGGAAGCGAGCAAAGGTGGTTTCTTTCGCTTTATCCAGCGCGTTAACCACG'
+                  'TTCTGTGCCGACTTT')
+    pc_test4 = pattern_count(test4_text, 'TTT')
+
+    pc_test5 = pattern_count('GGACTTACTGACGTACG', 'ACT')
+
+    pc_test6 = pattern_count('ATCCGATCCCATGCCCATG', 'CC')
+
+    def test1_pattern_count(self):
+        self.assertEqual(self.pc_test1[0], 2)
+
+    def test2_pattern_count(self):
+        self.assertEqual(self.pc_test2[0], 3)
+
+    def test3_pattern_count(self):
+        self.assertEqual(self.pc_test3[0], 4)
+
+    def test4_pattern_count(self):
+        self.assertEqual(self.pc_test4[0], 4)
+
+    def test5_pattern_count(self):
+        self.assertEqual(self.pc_test5[0], 2)
+
+    def test6_pattern_count(self):
+        self.assertEqual(self.pc_test6[0], 5)
+
 
 class TestFrequentWordsProblem(unittest.TestCase):
     fwp_test1 = frequent_words_problem('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4)
@@ -249,7 +299,6 @@ class TestFrequentWordsProblem(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
 
     ########## begin manual testing area
     # begin_time = datetime.datetime.now()
@@ -268,3 +317,5 @@ if __name__ == '__main__':
     ########## end test the find_clumps_efficient on the E coli genome text
     # print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
+
+    unittest.main()
