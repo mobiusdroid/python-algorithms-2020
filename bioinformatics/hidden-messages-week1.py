@@ -49,15 +49,11 @@ def frequent_words_problem(text, k):
             if len(pattern) == k:
                 pattern_counts[pattern] = 1
     freq_patterns = {}
-    try:
+    if pattern_counts:
         max_count = max(pattern_counts.values())
         for key, val in pattern_counts.items():
             if val == max_count and len(key) == k:
-                #freq_patterns.append(key)
                 freq_patterns[key] = val
-    except ValueError:
-        # likely raised if pattern_counts is empty
-        pass
     return freq_patterns
 
 def find_clumps(text, k, L, t):
