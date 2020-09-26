@@ -1,10 +1,14 @@
+#!/usr/bin/python
+
 """
 This scrappy set of functions was mostly used to solve problems presented in the
 Coursera course Finding Hidden Messages in DNA (Bioinformatics I) - course #1
-of the Bioinformatics specialization
+week #1 of the Bioinformatics specialization
 """
 
+import unittest
 import datetime
+from collections import OrderedDict
 
 def pattern_count(text, pattern):
     """
@@ -28,7 +32,7 @@ def pattern_count(text, pattern):
             pass
     return count, indexes
 
-def find_possible_patterns(text, k):
+def frequent_words_problem(text, k):
     """
     Find the most frequently occuring patterns of length k in text. Return the
     pattern(s) as a dict. Patterns are considered "most frequently occuring" if
@@ -78,7 +82,7 @@ def find_clumps(text, k, L, t):
             segment = text[i:-1]
         else:
             segment = text[i:i+51]
-        possible_patterns = find_possible_patterns(segment, k)
+        possible_patterns = frequent_words_problem(segment, k)
         if possible_patterns:
             for key, val in possible_patterns.items():
                 if val == t:
@@ -130,7 +134,7 @@ def find_clumps_efficient(text, k, L, t):
             if maxnum - minnum > L:
                 del all_kmers_copy[key]
         # 3. if the length of the list of starting points / ending points is
-        # greater than k, find out if set of t pairs follows the rules as #2
+        # greater than k, find out if set of t pairs follows the rules of #2
         # above (diff between start and end <= L). If so, increment track and
         # remove the k-mer if track remains 0
         if len(val) > t:
@@ -182,25 +186,31 @@ def number_to_pattern(num, k):
         pattern += pattern_key[i]
     return pattern
 
-def PatternToNumber(Pattern):
+def pattern_to_number(Pattern):
     pattern_key = {'A': 0, 'C': 1, 'G': 2, 'T': 3}
     pass
 
+def computing_frequencies(text, k):
+    """
+    Search text for all possible k-mers and return a list of their frequencies.
+    :param text: the text to search
+    :param k: length of the k-mer to search for
+    :return: a list of k-mer frequencies in text
+    """
+    freqs = [i for i in range(4**k)]
+    return freqs
+
 
 #print(number_to_pattern(5437, 8))
-#print(find_possible_patterns('ACGCGGCTCTGAAA', 2))
 #print(pattern_count('GATATATGCATATACTT', 'ATAT'))
 #pattern_count_data = pattern_count('GATATATGCATATACTT', 'ATAT')
 #print(' '.join([str(i) for i in pattern_count_data[1]]))
-#print(find_possible_patterns('CGCCTAAATAGCCTCGCGGAGCCTTATGTCATACTCGTCCT', 3))
 #print(find_reverse_complement('AAAACCCGGT'))
 # print(find_complement('AGCT'))
 # clumps = find_clumps('TTCCTTTTGG', 8, 29, 3)
 # print(clumps)
 # clumps_str = ' '.join(clumps.keys())
 # print(clumps_str)
-
-begin_time = datetime.datetime.now()
 
 ########## begin test the find_clumps_efficient on the E coli genome text
 # with open('E_coli.txt', 'r') as file:
@@ -211,4 +221,42 @@ begin_time = datetime.datetime.now()
 # print(len(find_clumps_efficient(data, 9, 500, 3)))
 ########## end test the find_clumps_efficient on the E coli genome text
 
-print(datetime.datetime.now() - begin_time)
+
+class TestFrequentWordsProblem(unittest.TestCase):
+    fwp_test1 = frequent_words_problem('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4)
+    fwp_test1 = ' '.join(sorted(fwp_test1.keys()))
+
+    test2_text = ('TGGTAGCGACGTTGGTCCCGCCGCTTGAGAATCTGGATGAACATAAGCTCCCACTTGGCTT'
+                 'ATTCAGAGAACTGGTCAACACTTGTCTCTCCCAGCCAGGTCTGACCACCGGGCAACTTTTA'
+                 'GAGCACTATCGTGGTACAAATAATGCTGCCA')
+    fwp_test2 = frequent_words_problem(test2_text, 3)
+    fwp_test2 = ' '.join(sorted(fwp_test2.keys()))
+
+    test3_text = ('CAGTGGCAGATGACATTTTGCTGGTCGACTGGTTACAACAACGCCTGGGGCTTTTGAGCA'
+                  'ACGAGACTTTTCAATGTTGCACCGTTTGCTGCATGATATTGAAAACAATATCACCAAATA'
+                  'AATAACGCCTTAGTAAGTAGCTTTT')
+    fwp_test3 = frequent_words_problem(test3_text, 4)
+    fwp_test3 = ' '.join(sorted(fwp_test3.keys()))
+
+    def test1_frequent_words_problem(self):
+        self.assertEqual(self.fwp_test1, 'CATG GCAT')
+
+    def test2_frequent_words_problem(self):
+        self.assertEqual(self.fwp_test2, 'TGG')
+
+    def test3_frequent_words_problem(self):
+        self.assertEqual(self.fwp_test3, 'TTTT')
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+    ########## begin manual testing area
+    # begin_time = datetime.datetime.now()
+    # test2_text = ('TGGTAGCGACGTTGGTCCCGCCGCTTGAGAATCTGGATGAACATAAGCTCCCACTTGGCTT'
+    #              'ATTCAGAGAACTGGTCAACACTTGTCTCTCCCAGCCAGGTCTGACCACCGGGCAACTTTTA'
+    #              'GAGCACTATCGTGGTACAAATAATGCTGCCA')
+    # print(frequent_words_problem(test2_text, 3))
+    #
+    # print(datetime.datetime.now() - begin_time)
+    ########## end manual testing area
