@@ -67,11 +67,11 @@ def find_clumps(text, k, L, t):
     """
     counts = {}
     for i in range(len(text)):
-        if len(text[i:-1]) < L:
+        if len(text[i:]) < L:
             # last segment which is smaller than L
-            segment = text[i:-1]
+            segment = text[i:]
         else:
-            segment = text[i:i+51]
+            segment = text[i:i+L]
         possible_patterns = frequent_words_problem(segment, k)
         if possible_patterns:
             for key, val in possible_patterns.items():
@@ -157,16 +157,6 @@ def find_reverse_complement(pattern):
         reverse_complement += complements[i]
     return reverse_complement
 
-def find_complement(pattern):
-    """
-    Find the direct complement of pattern
-    """
-    complements = {'A': 'T', 'G': 'C', 'T': 'A', 'C': 'G'}
-    complement = ''
-    for i in pattern:
-        complement += complements[i]
-    return complement
-
 def number_to_pattern(num, k):
     """
     Convert a number num to a pattern of length k
@@ -201,11 +191,39 @@ def computing_frequencies(text, k):
 
 
 #print(number_to_pattern(5437, 8))
-# print(find_complement('AGCT'))
-# clumps = find_clumps('TTCCTTTTGG', 8, 29, 3)
-# print(clumps)
-# clumps_str = ' '.join(clumps.keys())
-# print(clumps_str)
+
+
+class TestFindClumps(unittest.TestCase):
+    test1_text = ('CGGACTCGACAGATGTGAAGAACGACAATGTGAAGACTCGACACGACAGAGTGAAGAGAA'
+                  'GAGGAAACATTGTAA')
+    fc_test1 = find_clumps(test1_text, 5, 50, 4)
+    fc_test1 = ' '.join(sorted(fc_test1.keys()))
+
+    fc_test2 = find_clumps('AAAACGTCGAAAAA', 2, 4, 2)
+    fc_test2 = ' '.join(sorted(fc_test2.keys()))
+
+    fc_test3 = find_clumps('ACGTACGT', 1, 5, 2)
+    fc_test3 = ' '.join(sorted(fc_test3.keys()))
+
+    test4_text = ('CCACGCGGTGTACGCTGCAAAAAGCCTTGCTGAATCAAATAAGGTTCCAGCACATCCTCA'
+                  'ATGGTTTCACGTTCTTCGCCAATGGCTGCCGCCAGGTTATCCAGACCTACAGGTCCACCA'
+                  'AAGAACTTATCGATTACCGCCAGCAACAATTTGCGGTCCATATAATCGAAACCTTCAGCA'
+                  'TCGACATTCAACATATCCAGCG')
+    fc_test4 = find_clumps(test4_text, 3, 25, 3)
+    fc_test4 = ' '.join(sorted(fc_test4.keys()))
+
+    def test1_find_clumps(self):
+        self.assertEqual(self.fc_test1, 'CGACA GAAGA')
+
+    def test2_find_clumps(self):
+        self.assertEqual(self.fc_test2, 'AA')
+
+    def test3_find_clumps(self):
+        self.assertEqual(self.fc_test3, 'A C G T')
+
+    def test4_find_clumps(self):
+        self.assertEqual(self.fc_test4, 'AAA CAG CAT CCA GCC TTC')
+
 
 class TestFindReverseComplement(unittest.TestCase):
 
@@ -302,11 +320,7 @@ if __name__ == '__main__':
 
     ########## begin manual testing area
     # begin_time = datetime.datetime.now()
-    # test2_text = ('TGGTAGCGACGTTGGTCCCGCCGCTTGAGAATCTGGATGAACATAAGCTCCCACTTGGCTT'
-    #              'ATTCAGAGAACTGGTCAACACTTGTCTCTCCCAGCCAGGTCTGACCACCGGGCAACTTTTA'
-    #              'GAGCACTATCGTGGTACAAATAATGCTGCCA')
-    # print(frequent_words_problem(test2_text, 3))
-    #
+
     ########## begin test the find_clumps_efficient on the E coli genome text
     # with open('E_coli.txt', 'r') as file:
     #     data = file.readlines()
