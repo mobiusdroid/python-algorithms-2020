@@ -160,23 +160,31 @@ def find_reverse_complement(pattern):
 def number_to_pattern(num, k):
     """
     Convert a number num to a pattern of length k
+    :param num: the number to convert
+    :param k: length of the pattern
+    :return: the pattern, string
     """
-    remainders = []
-    blah = len(str(num))
-    pattern_key = {0: 'A', 1: 'C', 2: 'G', 3: 'T'}
-    for i in range(k):
-        remainders.append(num%blah)
-        num = num//blah
-    pattern = ''
-    remainders.reverse()
-    for i in remainders:
-        pattern += pattern_key[i]
-    return pattern
+    symbol_key = {0: 'A', 1: 'C', 2: 'G', 3: 'T'}
+    if k == 1:
+        return symbol_key[num]
+    prefix_index = num // 4
+    r = num % 4
+    symbol = symbol_key[r]
+    prefix_pattern = number_to_pattern(prefix_index, k - 1)
+    return prefix_pattern+symbol
 
-def pattern_to_number(Pattern):
-    # not finished
-    pattern_key = {'A': 0, 'C': 1, 'G': 2, 'T': 3}
-    pass
+def pattern_to_number(pattern):
+    """
+    Convert a pattern to a number and return the number (integer)
+    :param pattern: the pattern to convert
+    :return: the pattern converted to a number (integer)
+    """
+    symbol_key = {'A': 0, 'C': 1, 'G': 2, 'T': 3}
+    if not pattern:
+        return 0
+    symbol = symbol_key[pattern[-1]]
+    prefix = pattern[0:-1]
+    return 4 * pattern_to_number(prefix) + symbol
 
 def computing_frequencies(text, k):
     """
@@ -185,12 +193,56 @@ def computing_frequencies(text, k):
     :param k: length of the k-mer to search for
     :return: a list of k-mer frequencies in text
     """
-    # not finished
-    freqs = [i for i in range(4**k)]
+    freqs = [0 for i in range(4**k)]
+    for i in range(len(text)):
+        pattern = text[i:i+k]
+        if len(pattern) == k:
+            j = pattern_to_number(pattern)
+            freqs[j] += 1
     return freqs
 
 
-#print(number_to_pattern(5437, 8))
+class TestNumberToPattern(unittest.TestCase):
+    def test1_number_to_pattern(self):
+        self.assertEqual(number_to_pattern(45, 4), 'AGTC')
+
+
+class TestPatternToNumber(unittest.TestCase):
+    def test1_pattern_to_number(self):
+        self.assertEqual(pattern_to_number('AGT'), 11)
+
+    def test2_pattern_to_number(self):
+        self.assertEqual(pattern_to_number('CTTCTCACGTACAACAAAATC'), 2161555804173)
+
+
+class TestComputingFrequencies(unittest.TestCase):
+    test1_result = computing_frequencies('ACGCGGCTCTGAAA', 2)
+    test1_result = ' '.join([str(i) for i in test1_result])
+    test1_expect = '2 1 0 0 0 0 2 2 1 2 1 0 0 1 1 0'
+
+    test2_result = computing_frequencies('AAAAC', 2)
+    test2_result = ' '.join([str(i) for i in test2_result])
+    test2_expect = '3 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0'
+
+    test3_result = computing_frequencies('TTAAA', 2)
+    test3_result = ' '.join([str(i) for i in test3_result])
+    test3_expect = '2 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1'
+
+    test4_result = computing_frequencies('AAA', 2)
+    test4_result = ' '.join([str(i) for i in test4_result])
+    test4_expect = '2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0'
+
+    def test1_computing_frequencies(self):
+        self.assertEqual(self.test1_result, self.test1_expect)
+
+    def test2_computing_frequencies(self):
+        self.assertEqual(self.test2_result, self.test2_expect)
+
+    def test3_computing_frequencies(self):
+        self.assertEqual(self.test3_result, self.test3_expect)
+
+    def test4_computing_frequencies(self):
+        self.assertEqual(self.test4_result, self.test4_expect)
 
 
 class TestFindClumps(unittest.TestCase):
@@ -321,6 +373,10 @@ if __name__ == '__main__':
     ########## begin manual testing area
     # begin_time = datetime.datetime.now()
 
+    # print(pattern_to_number('CTGGCGCGAATCAGA'))
+    # print(number_to_pattern(6010, 7))
+    #print(computing_frequencies('ACGCGGCTCTGAAA', 2))
+
     ########## begin test the find_clumps_efficient on the E coli genome text
     # with open('E_coli.txt', 'r') as file:
     #     data = file.readlines()
@@ -329,6 +385,7 @@ if __name__ == '__main__':
     # # correct answer is 1904
     # print(len(find_clumps_efficient(data, 9, 500, 3)))
     ########## end test the find_clumps_efficient on the E coli genome text
+
     # print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
 
