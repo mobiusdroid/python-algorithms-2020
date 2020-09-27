@@ -45,6 +45,181 @@ def minimum_skew(text):
             min_indexes.append(i)
     return min_indexes
 
+def hamming_distance(text1, text2):
+    """
+    Find and return the number of mismatches between two texts representing two
+    genomes.
+    :param text1: first text for comparison
+    :param text2: second text for comparison
+    :return: the number of mismatches between text1 and text2, an integer
+    """
+    count = 0
+    for i in range(len(text1)):
+        if text1[i] != text2[i]:
+            count += 1
+    return count
+
+def approx_pattern_matching(pattern, text, dist):
+    """
+    Find and return starting indexes in text of patterns that have no more than
+    dist number of mismatches with pattern
+    :param pattern: the pattern for comparison
+    :param text: the text to search, representing a genome
+    :param dist: maximum number of mismatches
+    :return: a list of indexes of patterns matching the above rules
+    """
+    indexes = []
+    for i in range(len(text)):
+        test_pattern = text[i:i+len(pattern)]
+        if len(test_pattern) == len(pattern):
+            mismatches = hamming_distance(pattern, test_pattern)
+            if mismatches <= dist:
+                indexes.append(i)
+    return indexes
+
+def neighbors(pattern, dist):
+    """
+    Find and return all neighboring mismatch patterns of pattern where dist is
+    the maximum number of mismatches allowed
+    :param pattern: the original pattern for computing the mismatches
+    :param dist: maximum number of mismatches allowed
+    :return: a set of mismatches (should also include the original pattern)
+    """
+    letters = ['A', 'C', 'G', 'T']
+    neighborhood = set([])
+    if dist == 0:
+        return [pattern]
+    if len(pattern) == 1:
+        return letters
+    suffix_neighbors = neighbors(pattern[1:], dist)
+    for i in suffix_neighbors:
+        if hamming_distance(pattern[1:], i) < dist:
+            neighborhood.update([x+i for x in letters])
+        else:
+            neighborhood.add(pattern[0]+i)
+    return neighborhood
+
+def frequent_words_problem_mismatches(text, k, dist):
+    """
+    Find the most frequently occuring patterns of length k in text, including no
+    more than dist mismatches as matches. Return the pattern(s) as a dict.
+    Patterns are considered "most frequently occuring" if they occur the same
+    number of times and the number of occurances is greater than other patterns.
+    :param text: the text to search
+    :param k: length of patterns to search for in text
+    :param dist: maximum number of mismatches
+    :return: a list of the most frequent patterns
+    """
+    pattern_counts = {}
+    for i in range(len(text)):
+        pattern = text[i:i+k]
+        if len(pattern) == k:
+            n = neighbors(pattern, dist)
+            for x in n:
+                if x in pattern_counts:
+                    pattern_counts[x] += 1
+                else:
+                    pattern_counts[x] = 1
+
+    max_val = max(pattern_counts.values())
+    patterns = []
+
+    for key, val in pattern_counts.items():
+        if val == max_val:
+            patterns.append(key)
+
+    return patterns
+
+
+class TestFrequentWordsProblemMismatches(unittest.TestCase):
+    fqpm_test1 = frequent_words_problem_mismatches('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4, 1)
+    fqpm_test1 = ' '.join(sorted(fqpm_test1))
+    test1_expect = ' '.join(sorted(['ATGC', 'ATGT', 'GATG']))
+
+    fqpm_test2 = frequent_words_problem_mismatches('AAAAAAAAAA', 2, 1)
+    fqpm_test2 = ' '.join(sorted(fqpm_test2))
+    test2_expect = ' '.join(sorted(['AA', 'AC', 'AG', 'CA', 'AT', 'GA', 'TA']))
+
+    fqpm_test3 = frequent_words_problem_mismatches('AAT', 3, 0)
+    fqpm_test3 = ' '.join(sorted(fqpm_test3))
+    test3_expect = ' '.join(sorted(['AAT']))
+
+    def test1_frequent_words_problem_mismatches(self):
+        self.assertEqual(self.fqpm_test1, self.test1_expect)
+
+    def test2_frequent_words_problem_mismatches(self):
+        self.assertEqual(self.fqpm_test2, self.test2_expect)
+
+    def test3_frequent_words_problem_mismatches(self):
+        self.assertEqual(self.fqpm_test3, self.test3_expect)
+
+
+class TestApproxPatternMatching(unittest.TestCase):
+    test1_text = ('CGCCCGAATCCAGAACGCATTCCCATATTTCGGGACCACTGGCCTCCACGGTACGGACGT'
+                  'CAATCAAAT')
+    apm_test1 = approx_pattern_matching('ATTCTGGA', test1_text, 3)
+    apm_test1 = ' '.join([str(i) for i in apm_test1])
+
+    test2_text = 'TTTTTTAAATTTTAAATTTTTT'
+    apm_test2 = approx_pattern_matching('AAA', test2_text, 2)
+    apm_test2 = ' '.join([str(i) for i in apm_test2])
+
+    test3_text = ('GAGCGCTGGGTTAACTCGCTACTTCCCGACGAGCGCTGTGGCGCAAATTGGCGATGAAAC'
+                  'TGCAGAGAGAACTGGTCATCCAACTGAATTCTCCCCGCTATCGCATTTTGATGCGCGCCG'
+                  'CGTCGATT')
+    apm_test3 = approx_pattern_matching('GAGCGCTGG', test3_text, 2)
+    apm_test3 = ' '.join([str(i) for i in apm_test3])
+
+    test4_text = ('CCAAATCCCCTCATGGCATGCATTCCCGCAGTATTTAATCCTTTCATTCTGCATATAAGT'
+                  'AGTGAAGGTATAGAAACCCGTTCAAGCCCGCAGCGGTAAAACCGAGAACCATGATGAATG'
+                  'CACGGCGATTGCGCCATAATCCAAACA')
+    apm_test4 = approx_pattern_matching('AATCCTTTCA', test4_text, 3)
+    apm_test4 = ' '.join([str(i) for i in apm_test4])
+
+    test5_text = ('CCGTCATCCGTCATCCTCGCCACGTTGGCATGCATTCCGTCATCCCGTCAGGCATACTTC'
+                  'TGCATATAAGTACAAACATCCGTCATGTCAAAGGGAGCCCGCAGCGGTAAAACCGAGAAC'
+                  'CATGATGAATGCACGGCGATTGC')
+    apm_test5 = approx_pattern_matching('CCGTCATCC', test5_text, 3)
+    apm_test5 = ' '.join([str(i) for i in apm_test5])
+
+    apm_test6 = approx_pattern_matching('TTT', 'AAAAAA', 3)
+    apm_test6 = ' '.join([str(i) for i in apm_test6])
+
+    apm_test7 = approx_pattern_matching('CCA', 'CCACCT', 0)
+    apm_test7 = ' '.join([str(i) for i in apm_test7])
+
+    def test1_approx_pattern_matching(self):
+        self.assertEqual(self.apm_test1, '6 7 26 27')
+
+    def test2_approx_pattern_matching(self):
+        self.assertEqual(self.apm_test2, '4 5 6 7 8 11 12 13 14 15')
+
+    def test3_approx_pattern_matching(self):
+        self.assertEqual(self.apm_test3, '0 30 66')
+
+    def test4_approx_pattern_matching(self):
+        self.assertEqual(self.apm_test4, '3 36 74 137')
+
+    def test5_approx_pattern_matching(self):
+        self.assertEqual(self.apm_test5, '0 7 36 44 48 72 79 112')
+
+    def test6_approx_pattern_matching(self):
+        self.assertEqual(self.apm_test6, '0 1 2 3')
+
+    def test7_approx_pattern_matching(self):
+        self.assertEqual(self.apm_test7, '0')
+
+
+class TestHammingDistance(unittest.TestCase):
+    def test1_hamming_distance(self):
+        self.assertEqual(hamming_distance('GGGCCGTTGGT', 'GGACCGTTGAC'), 3)
+
+    def test2_hamming_distance(self):
+        self.assertEqual(hamming_distance('AAAA', 'TTTT'), 4)
+
+    def test3_hamming_distance(self):
+        self.assertEqual(hamming_distance('ACGTACGT', 'TACGTACG'), 8)
+
 
 class TestMinimumSkew(unittest.TestCase):
     test1_text = 'TAAAGACTGCCGAGAGGCCAACACGAGTGCTAGAACGAGGGGCGTAAACGCGGGTCCGAT'
@@ -92,7 +267,7 @@ class TestAllValuesOfSkew(unittest.TestCase):
 if __name__ == '__main__':
 
     ########## begin manual testing area
-    # begin_time = datetime.datetime.now()
+    begin_time = datetime.datetime.now()
 
     # vals = all_values_of_skew('TAAAGACTGCCGAGAGGCCAACACGAGTGCTAGAACGAGGGGCGTAAACGCGGGTCCGAT')
     # print(' '.join(str(i) for i in vals))
@@ -101,7 +276,9 @@ if __name__ == '__main__':
     # blah = minimum_skew(data[0].strip())
     # print(' '.join(str(i) for i in blah))
 
-    # print(datetime.datetime.now() - begin_time)
+    #print(frequent_words_problem_mismatches('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4, 1))
+
+    print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
 
     unittest.main()
