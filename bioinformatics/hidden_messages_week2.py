@@ -8,6 +8,7 @@ week #2 of the Bioinformatics specialization
 
 import unittest
 import datetime
+from hidden_messages_week1 import find_reverse_complement
 
 def all_values_of_skew(text):
     """
@@ -129,6 +130,66 @@ def frequent_words_problem_mismatches(text, k, dist):
             patterns.append(key)
 
     return patterns
+
+def frequent_words_problem_mismatches_wrc(text, k, dist):
+    """
+    Find the most frequently occuring patterns of length k in text, including no
+    more than dist mismatches as matches. Also include the reverse complements of
+    the mismatches. Return the pattern(s) as a dict.
+    Patterns are considered "most frequently occuring" if they occur the same
+    number of times and the number of occurances is greater than other patterns.
+    :param text: the text to search
+    :param k: length of patterns to search for in text
+    :param dist: maximum number of mismatches
+    :return: a list of the most frequent patterns
+    """
+    pattern_counts = {}
+    for i in range(len(text)):
+        pattern = text[i:i+k]
+        if len(pattern) == k:
+            n = neighbors(pattern, dist)
+            for x in n:
+                rc = find_reverse_complement(x)
+                if x in pattern_counts:
+                    pattern_counts[x] += 1
+                else:
+                    pattern_counts[x] = 1
+                if rc in pattern_counts:
+                    pattern_counts[rc] += 1
+                else:
+                    pattern_counts[rc] = 1
+
+    max_val = max(pattern_counts.values())
+    patterns = []
+
+    for key, val in pattern_counts.items():
+        if val == max_val:
+            patterns.append(key)
+
+    return patterns
+
+
+class TestFrequentWordsProblemMismatchesWRC(unittest.TestCase):
+    fqpmwrc_test1 = frequent_words_problem_mismatches_wrc('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4, 1)
+    fqpmwrc_test1 = ' '.join(sorted(fqpmwrc_test1))
+    test1_expect = ' '.join(sorted(['ATGT', 'ACAT']))
+
+    fqpmwrc_test2 = frequent_words_problem_mismatches_wrc('AAAAAAAAAA', 2, 1)
+    fqpmwrc_test2 = ' '.join(sorted(fqpmwrc_test2))
+    test2_expect = ' '.join(sorted(['AT', 'TA']))
+
+    fqpmwrc_test3 = frequent_words_problem_mismatches_wrc('AAT', 3, 0)
+    fqpmwrc_test3 = ' '.join(sorted(fqpmwrc_test3))
+    test3_expect = ' '.join(sorted(['AAT', 'ATT']))
+
+    def test1_frequent_words_problem_mismatches_wrc(self):
+        self.assertEqual(self.fqpmwrc_test1, self.test1_expect)
+
+    def test2_frequent_words_problem_mismatches_wrc(self):
+        self.assertEqual(self.fqpmwrc_test2, self.test2_expect)
+
+    def test3_frequent_words_problem_mismatches_wrc(self):
+        self.assertEqual(self.fqpmwrc_test3, self.test3_expect)
 
 
 class TestFrequentWordsProblemMismatches(unittest.TestCase):
@@ -277,6 +338,8 @@ if __name__ == '__main__':
     # print(' '.join(str(i) for i in blah))
 
     #print(frequent_words_problem_mismatches('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4, 1))
+
+    #print(frequent_words_problem_mismatches_wrc('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4, 1))
 
     print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
