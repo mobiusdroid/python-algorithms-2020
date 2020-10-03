@@ -337,9 +337,9 @@ class TestAllValuesOfSkew(unittest.TestCase):
 if __name__ == '__main__':
 
     ########## begin manual testing area
-    begin_time = datetime.datetime.now()
-
-    print(datetime.datetime.now() - begin_time)
+    # begin_time = datetime.datetime.now()
+    #
+    # print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
 
     unittest.main()

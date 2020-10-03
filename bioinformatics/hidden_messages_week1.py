@@ -373,19 +373,6 @@ if __name__ == '__main__':
     ########## begin manual testing area
     # begin_time = datetime.datetime.now()
 
-    # print(pattern_to_number('CTGGCGCGAATCAGA'))
-    # print(number_to_pattern(6010, 7))
-    #print(computing_frequencies('ACGCGGCTCTGAAA', 2))
-
-    ########## begin test the find_clumps_efficient on the E coli genome text
-    # with open('E_coli.txt', 'r') as file:
-    #     data = file.readlines()
-    #
-    # data = data[0].strip()
-    # # correct answer is 1904
-    # print(len(find_clumps_efficient(data, 9, 500, 3)))
-    ########## end test the find_clumps_efficient on the E coli genome text
-
     # print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
 
