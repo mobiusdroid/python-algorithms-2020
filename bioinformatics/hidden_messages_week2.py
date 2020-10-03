@@ -46,6 +46,15 @@ def minimum_skew(text):
             min_indexes.append(i)
     return min_indexes
 
+def maxiumum_skew(text):
+    skews = all_values_of_skew(text)
+    maxiumum_skew = max(skews)
+    max_indexes = []
+    for i in range(len(skews)):
+        if skews[i] == maxiumum_skew:
+            max_indexes.append(i)
+    return max_indexes
+
 def hamming_distance(text1, text2):
     """
     Find and return the number of mismatches between two texts representing two
@@ -329,17 +338,6 @@ if __name__ == '__main__':
 
     ########## begin manual testing area
     begin_time = datetime.datetime.now()
-
-    # vals = all_values_of_skew('TAAAGACTGCCGAGAGGCCAACACGAGTGCTAGAACGAGGGGCGTAAACGCGGGTCCGAT')
-    # print(' '.join(str(i) for i in vals))
-    # with open('dataset_7_6.txt', 'r') as f:
-    #     data = f.readlines()
-    # blah = minimum_skew(data[0].strip())
-    # print(' '.join(str(i) for i in blah))
-
-    #print(frequent_words_problem_mismatches('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4, 1))
-
-    #print(frequent_words_problem_mismatches_wrc('ACGTTGCATGTCGCATGATGCATGAGAGCT', 4, 1))
 
     print(datetime.datetime.now() - begin_time)
     ########## end manual testing area
