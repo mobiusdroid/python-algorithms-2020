@@ -12,9 +12,12 @@ def fibonacci(num):
     assert num >= 0, 'Nth number must be greater than or equal to 0'
     if num <= 1:
         return [num]
-    fib_list = [0, 1]
-    for i in range(1, num-1):
-        fib_list.append(fib_list[i] + fib_list[i-1])
+    fib_list = []
+    for i in range(0, num):
+        if i <= 1:
+            fib_list.append(i)
+        else:
+            fib_list.append(fib_list[i-1] + fib_list[i-2])
     return fib_list
 
 def negafibonacci(num):
@@ -26,9 +29,12 @@ def negafibonacci(num):
     assert num <= 0, 'Nth number must be less than or equal to 0'
     if num >= -1:
         return [num]
-    fibneg_list = [0, -1]
-    for i in range(-1, num+1, -1):
-        fibneg_list.append(fibneg_list[abs(i)] + fibneg_list[abs(i)-1])
+    fibneg_list = []
+    for i in range(0, num, -1):
+        if i >= -1:
+            fibneg_list.append(i)
+        else:
+            fibneg_list.append(fibneg_list[abs(i)-1] + fibneg_list[abs(i)-2])
     return fibneg_list
 
 
