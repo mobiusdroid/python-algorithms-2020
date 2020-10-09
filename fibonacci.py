@@ -10,7 +10,7 @@ def fibonacci(num):
     :return: a list of Fibonacci numbers
     """
     assert num >= 0, 'Nth number must be greater than or equal to 0'
-    fib_list = [1]
+    fib_list = [0]
     for i in range(num-1):
         if i == 0:
             fib_list.append(1)
@@ -25,7 +25,7 @@ def negafibonacci(num):
     :return: a list of negative Fibonacci numbers
     """
     assert num <= 0, 'Nth number must be less than or equal to 0'
-    fibneg_list = [-1]
+    fibneg_list = [0]
     for i in range(0, num+1, -1):
         if i == 0:
             fibneg_list.append(-1)
@@ -37,10 +37,10 @@ def negafibonacci(num):
 class TestFibonacci(unittest.TestCase):
 
     def test1_fibonacci(self):
-        self.assertEqual(fibonacci(6), [1, 1, 2, 3, 5, 8])
+        self.assertEqual(fibonacci(7), [0, 1, 1, 2, 3, 5, 8])
 
     def test2_fibonacci(self):
-        self.assertEqual(fibonacci(0), [1])
+        self.assertEqual(fibonacci(0), [0])
 
     def test3_fibonacci(self):
         self.assertRaises(AssertionError, fibonacci, -3)
@@ -49,10 +49,10 @@ class TestFibonacci(unittest.TestCase):
 class TestNegaFibonacci(unittest.TestCase):
 
     def test1_negafibonacci(self):
-        self.assertEqual(negafibonacci(-6), [-1, -1, -2, -3, -5, -8])
+        self.assertEqual(negafibonacci(-7), [0, -1, -1, -2, -3, -5, -8])
 
     def test2_negafibonacci(self):
-        self.assertEqual(negafibonacci(0), [-1])
+        self.assertEqual(negafibonacci(0), [0])
 
     def test3_negafibonacci(self):
         self.assertRaises(AssertionError, negafibonacci, 3)
@@ -64,8 +64,8 @@ if __name__ == '__main__':
 
     # begin_time = datetime.datetime.now()
     #
-    # print(fibonacci(0))
+    # print(fibonacci(5))
     #
-    # print(negafibonacci(0))
+    # print(negafibonacci(-5))
     #
     # print(datetime.datetime.now() - begin_time)
