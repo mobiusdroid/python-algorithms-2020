@@ -9,7 +9,7 @@ def fibonacci(num):
     :param num: the nth number
     :return: a list of Fibonacci numbers
     """
-    assert num >= 0, 'Nth number must be greater than or equal to 0'
+    assert num >= 0 and isinstance(num, int)
     if num <= 1:
         return [num]
     fib_list = []
@@ -26,7 +26,7 @@ def negafibonacci(num):
     :param num: the nth number
     :return: a list of negative Fibonacci numbers
     """
-    assert num <= 0, 'Nth number must be less than or equal to 0'
+    assert num <= 0 and isinstance(num, int)
     if num >= -1:
         return [num]
     fibneg_list = []
@@ -52,6 +52,9 @@ class TestFibonacci(unittest.TestCase):
     def test4_fibonacci(self):
         self.assertRaises(AssertionError, fibonacci, -3)
 
+    def test5_fibonacci(self):
+        self.assertRaises(AssertionError, fibonacci, 3.7)
+
 
 class TestNegaFibonacci(unittest.TestCase):
 
@@ -66,6 +69,9 @@ class TestNegaFibonacci(unittest.TestCase):
 
     def test4_negafibonacci(self):
         self.assertRaises(AssertionError, negafibonacci, 3)
+
+    def test5_negafibonacci(self):
+        self.assertRaises(AssertionError, negafibonacci, -3.7)
 
 
 if __name__ == '__main__':
