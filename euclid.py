@@ -23,7 +23,7 @@ def euclids_algorithm(num1, num2):
         return euclids_algorithm(min_num, new_min)
 
 
-class TestFibonacci(unittest.TestCase):
+class TestEuclidsAlgorithm(unittest.TestCase):
 
     def test1_euclids_algorithm(self):
         self.assertEqual(euclids_algorithm(12, 18), 6)
